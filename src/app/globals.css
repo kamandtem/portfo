@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "IRANSans";
+  src: url("./fonts/IRANSansWeb_Medium.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANSans";
+  src: url("./fonts/IRANSansWeb_Bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Leila";
+  src: url("./fonts/Leila-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Leila";
+  src: url("./fonts/Leila-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "YekanBakh";
+  src: url("./fonts/YekanBakh-Regular.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "YekanBakh";
+  src: url("./fonts/YekanBakh-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy-deep: #070720;
+  --navy-card: #0e0e32;
+  --royal-blue: #1632f5;
+  --accent-orange: #e85a34;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "YekanBakh", "IRANSans", Tahoma, sans-serif;
+  direction: rtl;
+}
+
+body {
+  background-color: #ffffff;
+  color: #15152b;
+  overflow-x: hidden;
+}
+
+.font-hand {
+  font-family: "Leila", "YekanBakh", "IRANSans", Tahoma, sans-serif;
+  line-height: 1.65;
+  font-synthesis: none;
+  text-wrap: pretty;
+}
+
+/* افکت کارت‌های سرویس شبیه وب‌سیما */
+.service-card-bg {
+  background: radial-gradient(circle at 80% 20%, #2b50ff 0%, #0d1eb8 55%, #06094d 100%);
+}
+
+.service-ticket-card,
+.portfolio-ticket-card {
+  clip-path: url("#ticket-card-shape");
+  -webkit-clip-path: url("#ticket-card-shape");
+}
+
+.service-ticket-card {
+  filter: drop-shadow(0 20px 40px rgba(22, 50, 245, 0.22));
+  transition: filter 300ms ease;
+}
+
+.group:hover .service-ticket-card {
+  filter: drop-shadow(0 26px 48px rgba(22, 50, 245, 0.3));
+}
+
+@keyframes service-video-in {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.portfolio-ticket-card {
+  filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.35));
+  transition: filter 300ms ease;
+}
+
+.group:hover .portfolio-ticket-card {
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5));
+}
+
+/* اسکرول‌بار مخفی برای اسلایدر نمونه‌کارها */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.client-blur-item {
+  animation-name: client-name-focus;
+  animation-duration: var(--client-blur-duration, 16s);
+  animation-delay: var(--client-blur-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: filter, opacity;
+}
+
+.client-blur-item:hover,
+.client-blur-item:focus-visible {
+  animation-play-state: paused;
+  filter: blur(0);
+  opacity: 1;
+}
+
+@keyframes client-name-focus {
+  0%, 42%, 100% { filter: blur(0); opacity: 0.58; }
+  58%, 75% { filter: blur(3px); opacity: 0.18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-blur-item { animation: none; }
+}
+
+/* ==================== WEBSIMA-STYLE HEADER CENTER NOTCH ==================== */
+.websima-notch {
+  position: relative;
+  background-color: #ffffff;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+.websima-notch::before,
+.websima-notch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.websima-notch::before {
+  left: -34px;
+  background: radial-gradient(circle at 0 100%, transparent 34px, #ffffff 34.5px);
+}
+
+.websima-notch::after {
+  right: -34px;
+  background: radial-gradient(circle at 100% 100%, transparent 34px, #ffffff 34.5px);
+}
